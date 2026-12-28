@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Velvet | mpv controls</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101012;color:#f6f6f7;font:16px/1.5 "Segoe UI",Arial,sans-serif}body{max-width:1160px;padding:0 4% 55px;margin:auto}
+header{display:flex;gap:6%;align-items:center;padding:48px 0 32px}header div{flex:1}
+header img{width:47%;border-radius:10px;display:block;box-shadow:0 5px 20px #0005}header a{display:contents}
+small{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.81rem;letter-spacing:2px;text-transform:uppercase}
+small:before{content:"";border-left:15px solid #ff192b;border-top:9px solid transparent;border-bottom:9px solid transparent}
+h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;margin:13px 0 18px;letter-spacing:-.05em}
+p{color:#c3c3cc;margin:.6rem 0}strong{color:#f7f7f7}nav{display:flex;align-items:center;justify-content:space-between;gap:16px;border-block:1px solid #37373e;padding:16px 0;color:#b7b7bf;font-size:.92rem}
+input{color:#fff;background:#212125;border:1px solid #4c4c54;padding:12px 16px;border-radius:7px;font:inherit;min-width:270px;outline-color:#ff4b56}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 5%;margin-top:10px}
+section{break-inside:avoid}h2{font-weight:650;font-size:1.33rem;letter-spacing:-.02em;margin:22px 0 12px}
+dl{margin:0}dl div{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #2b2b30;min-height:41px;padding:6px 0}
+dt{font-size:.94rem;color:#d9d9df}dd{margin:0;text-align:right}kbd,code{font:600 .85rem/1.45 "Segoe UI",Arial,sans-serif}kbd{padding:3px 8px;background:#28282c;border:1px solid #39393e;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+footer{border-top:2px solid #ea0c21;margin-top:40px;padding-top:2px;font-size:.93rem}footer p{max-width:92ch;margin:12px 0}code{font-family:Consolas,monospace;color:#fff;overflow-wrap:anywhere}a{color:#e9e9f0;text-underline-offset:3px}[hidden]{display:none!important}
+@media(max-width:900px){body{max-width:680px}main{display:block}header,nav{display:block}header img,input{width:100%;margin-top:14px}header{padding:26px 0}dt{font-size:.9rem}kbd{font-size:.8rem}}
+@media print{html{background:white;color:black;font-size:10pt}body{padding:0}header{padding:0}header img,nav,#empty{display:none}h1{font-size:20pt;margin:0}h2{font-size:12pt;margin:8px 0 0}p,strong,code,a,dt,kbd{color:#111}main{display:grid;gap:6px 20px}kbd{padding:0;background:none;border:0}dl div{min-height:0;padding:2px 0;border-color:#ddd}footer{margin-top:14px}footer p{margin:4px 0}section[hidden],dl div[hidden]{display:block!important}dl div[hidden]{display:flex!important}}
+</style></head><body>
+<header><div><small>Velvet for mpv</small><h1>Player controls</h1>
+<p>Drop a video onto mpv or press <strong>Ctrl + O</strong>. Move the pointer to reveal the controls. They fade after 2.4 seconds of playback when the pointer is away from them.</p>
+<p>Use the speech bubble for audio and subtitles. Right-click the video for more options.</p></div>
+<a href="Velvet.jpg"><img src="Velvet.jpg" alt="Velvet playback controls over a sunset scene in mpv"></a></header>
+<nav><span>Letters mean unshifted keys unless Shift is shown.</span><input type="search" aria-label="Find a control" placeholder="Find a control or shortcut…" id="query"></nav>
+<main><section><h2>Mouse &amp; touchpad</h2><dl><div><dt>Reveal controls</dt><dd><kbd>Move or tap once</kbd></dd></div>
+<div><dt>Fullscreen</dt><dd><kbd>Double-click / double-tap</kbd></dd></div>
+<div><dt>Player menu</dt><dd><kbd>Right-click / two-finger tap</kbd></dd></div>
+<div><dt>Volume ±5%</dt><dd><kbd>Wheel / scroll vertically</kbd></dd></div>
+<div><dt>Seek ±3 seconds</dt><dd><kbd>Scroll horizontally</kbd></dd></div>
+<div><dt>Change subtitle size</dt><dd><kbd>Ctrl + vertical scroll</kbd></dd></div>
+<div><dt>Show or hide controls</dt><dd><kbd>Middle-click</kbd></dd></div>
+<div><dt>Seek to a time</dt><dd><kbd>Click or drag the red bar</kbd></dd></div>
+<div><dt>Preview a time</dt><dd><kbd>Hover over the timeline</kbd></dd></div>
+<div><dt>Adjust volume</dt><dd><kbd>Hover over speaker, then drag</kbd></dd></div>
+<div><dt>Show remaining time</dt><dd><kbd>Click the timestamp</kbd></dd></div>
+<div><dt>Move the window</dt><dd><kbd>Drag the video</kbd></dd></div></dl></section>
+<section><h2>Playback</h2><dl><div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div>
+<div><dt>Fullscreen / leave fullscreen</dt><dd><kbd>F / Esc</kbd></dd></div>
+<div><dt>Mute or unmute</dt><dd><kbd>M</kbd></dd></div>
+<div><dt>Volume ±5%</dt><dd><kbd>Ctrl + ↑ / ↓</kbd></dd></div>
+<div><dt>Show elapsed and total time</dt><dd><kbd>T</kbd></dd></div>
+<div><dt>Advance one frame</dt><dd><kbd>E</kbd></dd></div>
+<div><dt>Slower / faster</dt><dd><kbd>− / +</kbd></dd></div>
+<div><dt>Change speed by 0.1×</dt><dd><kbd>[ / ]</kbd></dd></div>
+<div><dt>Normal speed</dt><dd><kbd>=</kbd></dd></div>
+<div><dt>Hide or reveal controls</dt><dd><kbd>I / Ctrl + H</kbd></dd></div>
+<div><dt>Stop playback</dt><dd><kbd>S</kbd></dd></div>
+<div><dt>Quit mpv</dt><dd><kbd>Ctrl + Q</kbd></dd></div></dl></section>
+<section><h2>Seeking &amp; bookmarks</h2><dl><div><dt>Back / forward 3 seconds</dt><dd><kbd>Shift + ← / →</kbd></dd></div>
+<div><dt>Back / forward 10 seconds</dt><dd><kbd>Alt + ← / →</kbd></dd></div>
+<div><dt>Back / forward 1 minute</dt><dd><kbd>Ctrl + ← / →</kbd></dd></div>
+<div><dt>Back / forward 5 minutes</dt><dd><kbd>Ctrl + Alt + ← / →</kbd></dd></div>
+<div><dt>Jump to a time</dt><dd><kbd>Ctrl + T</kbd></dd></div>
+<div><dt>Set a session bookmark</dt><dd><kbd>Ctrl + F1 … F10</kbd></dd></div>
+<div><dt>Recall a bookmark</dt><dd><kbd>F1 … F10</kbd></dd></div>
+<div><dt>Also seek 10 seconds</dt><dd><kbd>← / →</kbd></dd></div>
+<div><dt>Also adjust volume</dt><dd><kbd>↑ / ↓</kbd></dd></div></dl></section>
+<section><h2>Files &amp; playlists</h2><dl><div><dt>Open one or more files</dt><dd><kbd>Ctrl + O</kbd></dd></div>
+<div><dt>Open a location</dt><dd><kbd>Ctrl + N</kbd></dd></div>
+<div><dt>Show playlist</dt><dd><kbd>Ctrl + L</kbd></dd></div>
+<div><dt>Previous / next file</dt><dd><kbd>P / N</kbd></dd></div>
+<div><dt>Previous / next chapter</dt><dd><kbd>Shift + P / N</kbd></dd></div>
+<div><dt>Shuffle playlist</dt><dd><kbd>R</kbd></dd></div>
+<div><dt>Repeat all, one, or off</dt><dd><kbd>L</kbd></dd></div>
+<div><dt>Clear other playlist entries</dt><dd><kbd>Ctrl + W</kbd></dd></div>
+<div><dt>Media information</dt><dd><kbd>Ctrl + I / Ctrl + J</kbd></dd></div>
+<div><dt>Open player menu</dt><dd><kbd>Menu / Shift + F10</kbd></dd></div>
+<div><dt>Move through a menu</dt><dd><kbd>↑ / ↓</kbd></dd></div>
+<div><dt>Select / go back</dt><dd><kbd>Enter / Esc</kbd></dd></div></dl></section>
+<section><h2>Audio &amp; subtitles</h2><dl><div><dt>Cycle audio tracks</dt><dd><kbd>B</kbd></dd></div>
+<div><dt>Cycle output devices</dt><dd><kbd>Shift + A</kbd></dd></div>
+<div><dt>Next / previous subtitle track</dt><dd><kbd>V / Alt + V</kbd></dd></div>
+<div><dt>Show or hide subtitles</dt><dd><kbd>Shift + V</kbd></dd></div>
+<div><dt>Reset subtitle size</dt><dd><kbd>Ctrl + 0</kbd></dd></div>
+<div><dt>Audio earlier / later by 50 ms</dt><dd><kbd>J / K</kbd></dd></div>
+<div><dt>Subtitles earlier / later by 50 ms</dt><dd><kbd>G / H</kbd></dd></div>
+<div><dt>Mark where you hear a line</dt><dd><kbd>Shift + H</kbd></dd></div>
+<div><dt>Mark when its subtitle appears</dt><dd><kbd>Shift + J</kbd></dd></div>
+<div><dt>Apply those sync marks</dt><dd><kbd>Shift + K</kbd></dd></div>
+<div><dt>Reset subtitle timing</dt><dd><kbd>Ctrl + Shift + K</kbd></dd></div></dl></section>
+<section><h2>Picture &amp; capture</h2><dl><div><dt>Change aspect ratio</dt><dd><kbd>A</kbd></dd></div>
+<div><dt>Cycle crop ratios</dt><dd><kbd>C</kbd></dd></div>
+<div><dt>Crop top, left, bottom, right</dt><dd><kbd>Alt + R, D, C, F</kbd></dd></div>
+<div><dt>Undo an edge crop</dt><dd><kbd>Add Shift to that shortcut</kbd></dd></div>
+<div><dt>Toggle deinterlacing</dt><dd><kbd>D</kbd></dd></div>
+<div><dt>Fit / original size</dt><dd><kbd>O</kbd></dd></div>
+<div><dt>Cycle zoom forward / back</dt><dd><kbd>Z / Shift + Z</kbd></dd></div>
+<div><dt>25%, 50%, 100%, 200%</dt><dd><kbd>Alt + 1, 2, 3, 4</kbd></dd></div>
+<div><dt>Zoom in / out</dt><dd><kbd>Alt + O / Alt + Shift + O</kbd></dd></div>
+<div><dt>Save a snapshot</dt><dd><kbd>Shift + S</kbd></dd></div>
+<div><dt>Start / save a local clip</dt><dd><kbd>Shift + R</kbd></dd></div></dl></section></main><p id="empty" hidden>No matching control. Try “volume”, “seek” or “subtitles”.</p>
+<footer><h2>Using Velvet on Windows</h2>
+<p><strong>Touchpad.</strong> Use two fingers to scroll. Direction and sensitivity follow the wheel events Windows sends to mpv. A vertical scroll over the timeline seeks instead of changing volume. Scrolling inside a menu moves the selection.</p>
+<p><strong>Video clicks.</strong> A single click reveals the controls. To make a single click pause or resume playback, remove the leading <code>#</code> on the <code>script-opts-append=velvet-click_pause=yes</code> line in <code>%APPDATA%\mpv\mpv.conf</code> and reopen mpv.</p>
+<p><strong>Clips.</strong> Press Shift + R twice in the same local video, before changing files or closing mpv. Wait for “Clip saved”. If you have FFmpeg on your Windows PATH, Velvet copies the first video track and audio tracks to MKV without re-encoding. The clip may start at an earlier keyframe. Clips use the snapshot folder, normally the Desktop when launched from Explorer. Bookmarks last until mpv closes.</p>
+<p><strong>Switch back.</strong> Run <code>Toggle Velvet.cmd</code> and reopen mpv. Run it again to restore Velvet. It renames the three theme files in place. No VLC settings change.</p>
+<p><strong>Installation.</strong> Back up any existing settings first. Copy <code>mpv.conf</code> and <code>input.conf</code> into <code>%APPDATA%\mpv</code> and place <code>velvet.lua</code> in the <code>scripts</code> subfolder. See the <a href="https://github.com/hrishiiiesth8/velvet-mpv#readme">README</a> for details.</p>
+<p>Velvet adapts VLC 3 playback shortcuts for mpv. VLC’s disc menus, 360° view controls and application-specific tools are outside this theme. Read about <a href="https://raw.githubusercontent.com/videolan/vlc/3.0.x/src/misc/actions.c">VLC wheel actions</a> and <a href="https://mpv.io/manual/master/#pseudo-gui-mode">mpv’s Windows launch settings</a>.</p></footer>
+<script>
+const search=document.getElementById('query')
+function filter(){
+ const words=search.value.toLowerCase().trim().split(/\s+/)
+ let total=0
+ for (const s of document.querySelectorAll("section")){
+   const heading=s.querySelector("h2").textContent.toLowerCase()
+   let count=0
+   for (const row of s.querySelectorAll("dl div")){
+     const haystack=heading+' '+row.textContent.toLowerCase()
+     row.hidden=!words.every(word=>haystack.includes(word))
+     if(!row.hidden)count++
+   }
+   s.hidden=!count
+   total+=count
+ }
+ document.getElementById("empty").hidden=!!total
+}
+search.addEventListener("input",filter)
+</script></body></html>
